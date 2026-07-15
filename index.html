@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🎰 Slot Machine</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- 18+ ПРОВЕРКА -->
+
+    <div id="ageModal" class="modal">
+
+
+        <div class="modal-content age-box">
+
+
+            <h2>🔞 Проверка на възраст</h2>
+
+
+            <p>
+                Имате ли навършени 18 години?
+            </p>
+
+
+            <button id="yes18">
+                Да
+            </button>
+
+
+            <button id="no18">
+                Не
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- БУТОН ИНФОРМАЦИЯ -->
+
+    <button id="infoButton">
+        ℹ️
+    </button>
+
+
+
+
+
+    <div class="casino">
+
+
+        <h1>
+            🎰 Slot Machine
+        </h1>
+
+
+
+
+        <div class="top-bar">
+
+
+            <div>
+                💰 Кредити:
+                <span id="balance">
+                    1000
+                </span>
+            </div>
+
+
+
+            <div>
+
+                Залог:
+
+                <input id="bet" type="number" value="10" min="1">
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- МАШИНА -->
+
+
+        <div class="machine">
+
+
+            <div class="reel">
+                <div id="reel1" class="reel-strip"></div>
+            </div>
+
+
+            <div class="reel">
+                <div id="reel2" class="reel-strip"></div>
+            </div>
+
+
+            <div class="reel">
+                <div id="reel3" class="reel-strip"></div>
+            </div>
+
+
+            <div class="reel">
+                <div id="reel4" class="reel-strip"></div>
+            </div>
+
+
+            <div class="reel">
+                <div id="reel5" class="reel-strip"></div>
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+        <button id="spin">
+            🎰 SPIN
+        </button>
+
+
+
+
+        <button id="resetBalance" style="display:none;">
+            🔄 Reset Balance
+        </button>
+
+
+
+
+        <h2 id="message"></h2>
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- ИНФОРМАЦИОННО МЕНЮ -->
+
+    <div id="infoModal" class="modal">
+
+
+        <div class="modal-content">
+
+
+
+            <button id="closeInfo">
+                ✖
+            </button>
+
+
+
+
+            <h2>🎰 Как се играе</h2>
+
+            <p>
+                Завърти петте барабана и се опитай да получиш
+                3, 4 или 5 еднакви символа един до друг.
+                Колкото повече еднакви символи се паднат,
+                толкова по-голяма е наградата.
+            </p>
+
+
+            <h2>🎯 Шансове за символите</h2>
+
+            <table>
+
+                <tr>
+                    <th>Символ</th>
+                    <th>Шанс</th>
+                    <th>Награда при 3</th>
+                    <th>Награда при 4</th>
+                    <th>Награда при 5</th>
+                </tr>
+
+
+                <tr>
+                    <td>🍒 Череши</td>
+                    <td>30%</td>
+                    <td>x2</td>
+                    <td>x5</td>
+                    <td>x10</td>
+                </tr>
+
+
+                <tr>
+                    <td>🍋 Лимони</td>
+                    <td>20%</td>
+                    <td>x3</td>
+                    <td>x7</td>
+                    <td>x15</td>
+                </tr>
+
+
+                <tr>
+                    <td>🍉 Дини</td>
+                    <td>15%</td>
+                    <td>x4</td>
+                    <td>x10</td>
+                    <td>x25</td>
+                </tr>
+
+
+                <tr>
+                    <td>🍇 Грозде</td>
+                    <td>12%</td>
+                    <td>x5</td>
+                    <td>x15</td>
+                    <td>x40</td>
+                </tr>
+
+
+                <tr>
+                    <td>🔔 Камбана</td>
+                    <td>8%</td>
+                    <td>x8</td>
+                    <td>x25</td>
+                    <td>x80</td>
+                </tr>
+
+
+                <tr>
+                    <td>⭐ Звезда</td>
+                    <td>7%</td>
+                    <td>x10</td>
+                    <td>x40</td>
+                    <td>x150</td>
+                </tr>
+
+
+                <tr>
+                    <td>💎 Диамант</td>
+                    <td>5%</td>
+                    <td>x20</td>
+                    <td>x100</td>
+                    <td>x500</td>
+                </tr>
+
+
+                <tr>
+                    <td>7️⃣ Седмица</td>
+                    <td>3%</td>
+                    <td>x50</td>
+                    <td>x250</td>
+                    <td>x1000</td>
+                </tr>
+
+
+            </table>
+
+
+
+            <h2>💰 Пример</h2>
+
+            <p>
+                Ако залогът е 10 кредита и се паднат
+                3 дини:
+            </p>
+
+            <p>
+                10 × 4 = 40 кредита печалба
+            </p>
+
+
+            <h2>⚠️ Важно</h2>
+
+            <p>
+                Размерът на залога не променя шанса за печалба.
+                По-голям залог означава само по-голяма
+                възможна печалба или загуба.
+            </p>
+
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

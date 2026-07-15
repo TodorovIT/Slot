@@ -1,0 +1,1085 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle,#444,#050505);
+
+    color:white;
+
+}
+
+
+
+
+
+.casino{
+
+    width:950px;
+
+    padding:35px;
+
+
+    background:
+    linear-gradient(145deg,#252525,#080808);
+
+
+    border:8px solid #d4af37;
+
+    border-radius:25px;
+
+
+    box-shadow:
+
+    0 0 35px gold,
+
+    inset 0 0 40px black;
+
+
+    text-align:center;
+
+}
+
+
+
+
+
+h1{
+
+    font-size:45px;
+
+    color:#ffd700;
+
+
+    margin-bottom:25px;
+
+
+    text-shadow:
+
+    0 0 10px gold,
+
+    0 0 25px orange;
+
+}
+
+
+
+
+
+
+.top-bar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+
+    font-size:24px;
+
+
+    margin-bottom:30px;
+
+}
+
+
+
+
+
+#balance{
+
+    color:#00ff55;
+
+    font-weight:bold;
+
+}
+
+
+
+
+
+#bet{
+
+    width:100px;
+
+    padding:8px;
+
+    font-size:20px;
+
+    text-align:center;
+
+    border-radius:8px;
+
+    border:none;
+
+}
+
+
+
+
+
+
+
+
+.machine{
+
+
+    display:flex;
+
+    justify-content:center;
+
+
+    gap:15px;
+
+
+    padding:25px;
+
+
+    background:#000;
+
+
+    border-radius:20px;
+
+
+    border:5px solid #555;
+
+
+
+    box-shadow:
+
+    inset 0 0 30px black,
+
+    0 0 25px gold;
+
+
+}
+
+
+
+
+
+
+
+.reel{
+
+
+    width:120px;
+
+    height:300px;
+
+
+    overflow:hidden;
+
+
+    position:relative;
+
+
+    background:#111;
+
+
+    border:4px solid gold;
+
+
+    border-radius:15px;
+
+
+
+    box-shadow:
+
+    inset 0 0 20px black,
+
+    0 0 15px gold;
+
+
+}
+
+
+
+
+
+
+
+.reel::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:100px;
+
+
+    left:0;
+
+
+    width:100%;
+
+
+    height:100px;
+
+
+
+    border-top:3px solid rgba(255,215,0,.8);
+
+    border-bottom:3px solid rgba(255,215,0,.8);
+
+
+
+    z-index:5;
+
+
+    pointer-events:none;
+
+
+}
+
+
+
+
+
+
+
+.reel-strip{
+
+
+    position:absolute;
+
+
+    top:0;
+
+
+    left:0;
+
+
+    width:100%;
+
+
+    will-change:transform;
+
+
+}
+
+
+
+
+
+
+
+.symbol{
+
+
+    height:100px;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    font-size:65px;
+
+
+    user-select:none;
+
+
+}
+
+
+
+
+
+
+
+
+button{
+
+
+    margin-top:30px;
+
+
+    width:260px;
+
+
+    padding:18px;
+
+
+    font-size:30px;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+    border:none;
+
+
+    border-radius:15px;
+
+
+    background:
+
+    linear-gradient(
+        gold,
+        orange
+    );
+
+
+    color:black;
+
+
+
+    box-shadow:
+
+    0 0 20px gold;
+
+
+
+    transition:.3s;
+
+
+}
+
+
+
+
+
+
+button:hover{
+
+
+    transform:scale(1.07);
+
+
+}
+
+
+
+
+
+button:active{
+
+
+    transform:scale(.95);
+
+
+}
+
+
+
+
+
+button:disabled{
+
+
+    opacity:.5;
+
+
+    cursor:not-allowed;
+
+
+}
+
+
+
+
+
+
+
+
+#resetBalance{
+
+
+    margin-top:20px;
+
+
+    width:260px;
+
+
+    background:
+
+    linear-gradient(
+        #00ff88,
+        #009944
+    );
+
+
+    box-shadow:
+
+    0 0 20px lime;
+
+
+}
+
+
+
+
+
+
+#message{
+
+
+    margin-top:25px;
+
+
+    min-height:40px;
+
+
+    font-size:30px;
+
+
+    font-weight:bold;
+
+
+    color:gold;
+
+
+    text-shadow:
+
+    0 0 10px gold;
+
+
+}
+
+
+
+
+
+
+
+
+.win{
+
+
+    animation:
+
+    winAnimation .5s infinite alternate;
+
+
+}
+
+
+.modal{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+
+    background:
+    rgba(0,0,0,.85);
+
+
+    display:none;
+
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    z-index:9999;
+
+}
+
+
+
+.modal-content{
+
+
+    position:relative;
+
+
+    width:min(700px,90%);
+
+
+    max-height:90vh;
+
+
+    overflow:auto;
+
+
+    background:#111;
+
+
+    border:3px solid gold;
+
+
+    border-radius:20px;
+
+
+    padding:30px;
+
+
+    color:white;
+
+
+    box-shadow:
+
+    0 0 40px gold;
+
+
+}
+
+
+
+#closeInfo{
+
+
+    position:absolute;
+
+
+    top:10px;
+
+    right:10px;
+
+
+    width:50px;
+
+
+    padding:5px;
+
+
+    margin:0;
+
+
+    background:red;
+
+    color:white;
+
+
+}
+
+
+
+.age{
+
+    text-align:center;
+
+}
+
+
+
+.age button{
+
+    margin:15px;
+
+}
+
+
+
+.game-info table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+.game-info td,
+.game-info th{
+
+    border:1px solid gold;
+
+    padding:10px;
+
+    text-align:center;
+
+}
+
+#infoButton{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+
+    width:45px;
+
+    height:45px;
+
+
+    padding:0;
+
+    margin:0;
+
+
+    border-radius:50%;
+
+
+    font-size:22px;
+
+
+    background:gold;
+
+
+    color:black;
+
+
+    z-index:100;
+
+
+    box-shadow:0 0 15px gold;
+
+}
+
+
+#infoButton:hover{
+
+    transform:scale(1.1);
+
+}
+
+
+@media(max-width:600px){
+
+    .game-info{
+
+        overflow-x:auto;
+
+    }
+
+
+    .game-info table{
+
+        min-width:600px;
+
+    }
+
+}
+
+
+
+@keyframes winAnimation{
+
+
+    from{
+
+        box-shadow:
+        0 0 10px gold;
+
+    }
+
+
+    to{
+
+        box-shadow:
+        0 0 45px yellow;
+
+    }
+
+
+}
+
+
+
+
+
+
+
+
+@media(max-width:700px){
+
+    body{
+        padding:10px;
+        overflow-x:hidden;
+    }
+
+
+    .casino{
+
+        width:100%;
+
+        padding:15px;
+
+    }
+
+
+
+    .machine{
+
+        transform:scale(0.75);
+
+        transform-origin:center center;
+
+        width:133%;
+
+        margin-left:-16.5%;
+
+
+    }
+
+
+
+    .top-bar{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+
+
+    h1{
+
+        font-size:30px;
+
+    }
+
+
+}
+
+
+
+
+@media(max-width:450px){
+
+
+    .machine{
+
+        transform:scale(0.58);
+
+        width:172%;
+
+        margin-left:-36%;
+
+    }
+
+
+
+    .casino{
+
+        padding:10px;
+
+    }
+
+
+
+    #message{
+
+        font-size:20px;
+
+    }
+
+
+}
+
+
+
+@media(max-width:350px){
+
+
+    .machine{
+
+        transform:scale(0.48);
+
+        width:208%;
+
+        margin-left:-54%;
+
+    }
+
+}
+
+/* =========================
+   INFO BUTTON
+========================= */
+
+#infoButton{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+
+    width:45px;
+
+    height:45px;
+
+
+    padding:0;
+
+    margin:0;
+
+
+    border-radius:50%;
+
+
+    font-size:22px;
+
+
+    background:gold;
+
+
+    color:black;
+
+
+    z-index:100;
+
+
+    box-shadow:0 0 15px gold;
+
+}
+
+
+#infoButton:hover{
+
+    transform:scale(1.1);
+
+}
+
+
+
+/* =========================
+   MODAL WINDOWS
+========================= */
+
+
+.modal{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+
+    width:100%;
+
+    height:100%;
+
+
+    background:
+
+    rgba(0,0,0,.85);
+
+
+    display:none;
+
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    z-index:9999;
+
+
+    padding:20px;
+
+}
+
+
+
+
+
+.modal-content{
+
+
+    position:relative;
+
+
+    width:min(700px,90%);
+
+
+    max-height:90vh;
+
+
+    overflow:auto;
+
+
+    background:#111;
+
+
+    border:3px solid gold;
+
+
+    border-radius:20px;
+
+
+    padding:30px;
+
+
+    color:white;
+
+
+    box-shadow:
+
+    0 0 40px gold;
+
+
+    text-align:center;
+
+}
+
+
+
+
+
+/* X бутон за затваряне */
+
+
+#closeInfo{
+
+
+    position:absolute;
+
+
+    top:10px;
+
+    right:10px;
+
+
+    width:45px;
+
+
+    height:45px;
+
+
+    padding:0;
+
+
+    margin:0;
+
+
+    background:red;
+
+
+    color:white;
+
+
+}
+
+
+
+
+
+
+/* 18+ прозорец */
+
+
+.age{
+
+
+    text-align:center;
+
+}
+
+
+
+
+.age button{
+
+
+    margin:15px;
+
+}
+
+
+
+
+
+
+/* Таблица в информацията */
+
+
+.game-info table{
+
+
+    width:100%;
+
+
+    border-collapse:collapse;
+
+
+    margin-top:20px;
+
+}
+
+
+
+.game-info th,
+.game-info td{
+
+
+    border:1px solid gold;
+
+
+    padding:10px;
+
+
+    text-align:center;
+
+}
+
+
+
+
+/* телефон само за менюто, не за машината */
+
+
+@media(max-width:600px){
+
+
+    .modal-content{
+
+
+        width:95%;
+
+
+        padding:20px;
+
+    }
+
+
+
+    .game-info{
+
+
+        overflow-x:auto;
+
+    }
+
+
+
+    .game-info table{
+
+
+        min-width:600px;
+
+    }
+
+
+}
